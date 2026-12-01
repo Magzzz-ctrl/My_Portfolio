@@ -22,14 +22,20 @@ function getAllowedOrigins() {
 
 function buildCorsMiddleware() {
   const allowedOrigins = getAllowedOrigins();
+  const isLocalDev = process.env.NODE_ENV !== 'production';
+  const localhostPattern = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
 
   return cors({
     origin(origin, callback) {
-      // Allow same-origin / server-to-server health checks without Origin header in non-browser tools
+      // Allow same-origin / server-to-server health checks without Origin header
       if (!origin) {
         return callback(null, true);
       }
-      if (allowedOrigins.includes(normalizeOrigin(origin))) {
+      const normalized = normalizeOrigin(origin);
+      if (allowedOrigins.includes(normalized)) {
+        return callback(null, true);
+      }
+      if (isLocalDev && localhostPattern.test(normalized)) {
         return callback(null, true);
       }
       return callback(new Error('CORS policy: Origin not allowed'));

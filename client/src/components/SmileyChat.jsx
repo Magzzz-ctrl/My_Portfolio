@@ -89,7 +89,10 @@ export default function SmileyChat({ isOpen, onToggle }) {
       if (!response.ok) {
         setMessages((prev) => [
           ...prev,
-          { role: 'assistant', content: 'Not Recognised' },
+          {
+            role: 'assistant',
+            content: data.error || 'Unable to process your question right now. Please try again.',
+          },
         ]);
         setLoading(false);
         return;
@@ -97,12 +100,18 @@ export default function SmileyChat({ isOpen, onToggle }) {
 
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', content: data.reply || 'Not Recognised' },
+        {
+          role: 'assistant',
+          content: data.reply || 'I could not generate a response. Please try asking again.',
+        },
       ]);
     } catch {
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', content: 'Not Recognised' },
+        {
+          role: 'assistant',
+          content: 'Unable to reach the server. Please make sure the backend is running on port 5000.',
+        },
       ]);
     } finally {
       setLoading(false);
