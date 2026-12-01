@@ -1,0 +1,8 @@
+.env
+.env.*
+client/.env
+server/.env
+credentials/
+*.pem
+*.key
+node_modules/

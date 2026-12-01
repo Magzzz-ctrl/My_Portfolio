@@ -1,0 +1,106 @@
+const helmet = require('helmet');
+const cors = require('cors');
+const rateLimit = require('express-rate-limit');
+const mongoSanitize = require('express-mongo-sanitize');
+
+function normalizeOrigin(url) {
+  return typeof url === 'string' ? url.trim().replace(/\/+$/, '') : '';
+}
+
+function getAllowedOrigins() {
+  const configured = process.env.FRONTEND_URL
+    ? process.env.FRONTEND_URL.split(',').map(normalizeOrigin).filter(Boolean)
+    : [];
+
+  if (process.env.NODE_ENV !== 'production') {
+    const devDefaults = ['http://localhost:5173', 'http://127.0.0.1:5173'];
+    return [...new Set([...configured, ...devDefaults])];
+  }
+
+  return configured.length > 0 ? configured : ['http://localhost:5173', 'http://127.0.0.1:5173'];
+}
+
+function buildCorsMiddleware() {
+  const allowedOrigins = getAllowedOrigins();
+
+  return cors({
+    origin(origin, callback) {
+      // Allow same-origin / server-to-server health checks without Origin header in non-browser tools
+      if (!origin) {
+        return callback(null, true);
+      }
+      if (allowedOrigins.includes(normalizeOrigin(origin))) {
+        return callback(null, true);
+      }
+      return callback(new Error('CORS policy: Origin not allowed'));
+    },
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type'],
+    credentials: false,
+    maxAge: 600,
+  });
+}
+
+const helmetMiddleware = helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+      fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+      imgSrc: ["'self'", 'data:', 'https:'],
+      connectSrc: ["'self'"],
+      objectSrc: ["'none'"],
+      frameAncestors: ["'none'"],
+    },
+  },
+  crossOriginEmbedderPolicy: false,
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+});
+
+const sanitizeMiddleware = mongoSanitize({
+  replaceWith: '_',
+});
+
+// General API rate limit
+const apiRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    error: 'Too many requests from this IP. Please try again in a few minutes.',
+  },
+});
+
+// Strict AI agent rate limit: max 10 messages per 15 minutes per IP (CLAUDE.md guardrail)
+const agentRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    error:
+      'Rate limit reached for Smiley AI (max 10 messages per 15 minutes). Please wait a bit before asking again.',
+  },
+});
+
+// Contact form rate limit: max 5 submissions per 15 minutes per IP
+const contactRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    error: 'Too many contact submissions from this IP. Please try again later.',
+  },
+});
+
+module.exports = {
+  helmetMiddleware,
+  buildCorsMiddleware,
+  sanitizeMiddleware,
+  apiRateLimiter,
+  agentRateLimiter,
+  contactRateLimiter,
+};

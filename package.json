@@ -1,0 +1,14 @@
+{
+  "name": "my-portfolio-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root convenience scripts for Nagesha H MERN Portfolio + Smiley AI",
+  "scripts": {
+    "dev": "node dev.js",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "seed": "npm --prefix server run seed",
+    "start": "npm --prefix server start"
+  }
+}
