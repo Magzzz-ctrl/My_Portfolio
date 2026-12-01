@@ -33,7 +33,10 @@ app.use(sanitizeMiddleware);
 app.use('/api', apiRateLimiter);
 
 // Health endpoint (exposes zero secrets)
-app.get('/api/health', (_req, res) => {
+app.get('/api/health', async (_req, res) => {
+  if (!getDBStatus()) {
+    await connectDB();
+  }
   const dbConnected = getDBStatus();
   res.json({
     status: 'ok',

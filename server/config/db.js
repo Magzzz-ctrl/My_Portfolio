@@ -8,6 +8,17 @@ async function connectDB() {
     return true;
   }
 
+  if (mongoose.connection.readyState === 2) {
+    try {
+      await mongoose.connection.asPromise();
+      lastDbError = null;
+      return mongoose.connection.readyState === 1;
+    } catch (err) {
+      lastDbError = err.message;
+      return false;
+    }
+  }
+
   const rawUri = process.env.MONGO_URI || process.env.MONGODB_URI;
   const mongoUri = typeof rawUri === 'string' ? rawUri.trim().replace(/^["']|["']$/g, '') : '';
 
@@ -21,6 +32,7 @@ async function connectDB() {
     mongoose.set('strictQuery', true);
     await mongoose.connect(mongoUri, {
       serverSelectionTimeoutMS: 8000,
+      maxPoolSize: 5,
     });
     lastDbError = null;
     console.log('[DB] MongoDB connected securely.');

@@ -35,25 +35,32 @@ function buildCorsMiddleware() {
   const isLocalDev = process.env.NODE_ENV !== 'production';
   const localhostPattern = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
 
-  return cors({
-    origin(origin, callback) {
-      // Allow same-origin / server-to-server health checks without Origin header
-      if (!origin) {
-        return callback(null, true);
-      }
-      const normalized = normalizeOrigin(origin);
-      if (allowedOrigins.includes(normalized)) {
-        return callback(null, true);
-      }
-      if (isLocalDev && localhostPattern.test(normalized)) {
-        return callback(null, true);
-      }
-      return callback(new Error('CORS policy: Origin not allowed'));
-    },
-    methods: ['GET', 'POST', 'OPTIONS'],
-    allowedHeaders: ['Content-Type'],
-    credentials: false,
-    maxAge: 600,
+  return cors((req, callback) => {
+    const requestHost = req.headers['x-forwarded-host'] || req.headers.host;
+    const requestProto = (req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
+    const sameOriginUrl = requestHost ? normalizeOrigin(`${requestProto}://${requestHost}`) : '';
+
+    return callback(null, {
+      origin(origin, originCallback) {
+        // Allow same-origin / server-to-server requests without Origin header
+        if (!origin) {
+          return originCallback(null, true);
+        }
+        const normalized = normalizeOrigin(origin);
+        if (
+          normalized === sameOriginUrl ||
+          allowedOrigins.includes(normalized) ||
+          (isLocalDev && localhostPattern.test(normalized))
+        ) {
+          return originCallback(null, true);
+        }
+        return originCallback(new Error('CORS policy: Origin not allowed'));
+      },
+      methods: ['GET', 'POST', 'OPTIONS'],
+      allowedHeaders: ['Content-Type'],
+      credentials: false,
+      maxAge: 600,
+    });
   });
 }
 
