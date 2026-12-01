@@ -2,7 +2,7 @@ const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const express = require('express');
 const fs = require('fs');
-const { connectDB, getDBStatus } = require('./config/db');
+const { connectDB, getDBStatus, getLastDBError } = require('./config/db');
 const { ensurePortfolioSeeded } = require('./seed/seedPortfolio');
 const {
   helmetMiddleware,
@@ -34,9 +34,12 @@ app.use('/api', apiRateLimiter);
 
 // Health endpoint (exposes zero secrets)
 app.get('/api/health', (_req, res) => {
+  const dbConnected = getDBStatus();
   res.json({
     status: 'ok',
-    dbConnected: getDBStatus(),
+    dbConnected,
+    mongoUriConfigured: Boolean(process.env.MONGO_URI || process.env.MONGODB_URI),
+    dbError: dbConnected ? null : getLastDBError(),
     smileyConfigured: Boolean(
       process.env.GROQ_API_KEY || process.env.GROQ_KEY || process.env.GROQ_API
     ),

@@ -1,25 +1,32 @@
 const mongoose = require('mongoose');
 
-let isConnected = false;
+let lastDbError = null;
 
 async function connectDB() {
-  if (isConnected) return true;
+  if (mongoose.connection.readyState === 1) {
+    lastDbError = null;
+    return true;
+  }
 
-  const mongoUri = process.env.MONGO_URI || process.env.MONGODB_URI;
+  const rawUri = process.env.MONGO_URI || process.env.MONGODB_URI;
+  const mongoUri = typeof rawUri === 'string' ? rawUri.trim().replace(/^["']|["']$/g, '') : '';
+
   if (!mongoUri) {
-    console.warn('[DB] MONGO_URI is not configured. Running with read-only fallback portfolio data.');
+    lastDbError = 'MONGO_URI is not set in environment variables.';
+    console.warn('[DB]', lastDbError);
     return false;
   }
 
   try {
     mongoose.set('strictQuery', true);
     await mongoose.connect(mongoUri, {
-      serverSelectionTimeoutMS: 5000,
+      serverSelectionTimeoutMS: 8000,
     });
-    isConnected = true;
+    lastDbError = null;
     console.log('[DB] MongoDB connected securely.');
     return true;
   } catch (err) {
+    lastDbError = err.message;
     console.error('[DB] MongoDB connection failed:', err.message);
     return false;
   }
@@ -29,4 +36,8 @@ function getDBStatus() {
   return mongoose.connection.readyState === 1;
 }
 
-module.exports = { connectDB, getDBStatus };
+function getLastDBError() {
+  return lastDbError;
+}
+
+module.exports = { connectDB, getDBStatus, getLastDBError };
