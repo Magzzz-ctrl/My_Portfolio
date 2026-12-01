@@ -48,18 +48,20 @@ app.use('/api/portfolio', portfolioRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/agent', agentRoutes);
 
-// Serve built React client if present, or redirect root in local dev
+// Serve built React client in standalone production, or redirect root in local dev
 const clientDistPath = path.join(__dirname, '..', 'client', 'dist');
-if (process.env.NODE_ENV === 'production' && fs.existsSync(clientDistPath)) {
-  app.use(express.static(clientDistPath));
-  app.get('*', (_req, res) => {
-    res.sendFile(path.join(clientDistPath, 'index.html'));
-  });
-} else {
-  const devFrontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
-  app.get('/', (_req, res) => {
-    res.redirect(devFrontendUrl);
-  });
+if (process.env.VERCEL !== '1') {
+  if (process.env.NODE_ENV === 'production' && fs.existsSync(clientDistPath)) {
+    app.use(express.static(clientDistPath));
+    app.get('*', (_req, res) => {
+      res.sendFile(path.join(clientDistPath, 'index.html'));
+    });
+  } else {
+    const devFrontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    app.get('/', (_req, res) => {
+      res.redirect(devFrontendUrl);
+    });
+  }
 }
 
 // Centralized error handler (no stack trace leaks)

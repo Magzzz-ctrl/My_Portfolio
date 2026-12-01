@@ -12,12 +12,22 @@ function getAllowedOrigins() {
     ? process.env.FRONTEND_URL.split(',').map(normalizeOrigin).filter(Boolean)
     : [];
 
+  const vercelOrigins = [
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '',
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : '',
+  ]
+    .map(normalizeOrigin)
+    .filter(Boolean);
+
   if (process.env.NODE_ENV !== 'production') {
     const devDefaults = ['http://localhost:5173', 'http://127.0.0.1:5173'];
-    return [...new Set([...configured, ...devDefaults])];
+    return [...new Set([...configured, ...vercelOrigins, ...devDefaults])];
   }
 
-  return configured.length > 0 ? configured : ['http://localhost:5173', 'http://127.0.0.1:5173'];
+  const prodOrigins = [...new Set([...configured, ...vercelOrigins])];
+  return prodOrigins.length > 0 ? prodOrigins : ['http://localhost:5173', 'http://127.0.0.1:5173'];
 }
 
 function buildCorsMiddleware() {
