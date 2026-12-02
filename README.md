@@ -8,6 +8,9 @@ Backend: Node.js, Express 4, Mongoose 8, Groq SDK
 Database: MongoDB (Atlas / Local)
 Security: Helmet CSP, strict CORS, 10 KB JSON body limit, express-mongo-sanitize, express-rate-limit, XML prompt-injection delimiters, honeypot spam trap
 Deployment: Vercel (client/dist static CDN + api/index.js serverless handler)
+
+
+
 Project Structure
 text
 My_Portfolio/
@@ -33,14 +36,6 @@ My_Portfolio/
 └── vercel.json                   # Vercel build & rewrite config
 Environment Variables (server/.env)
 
-Create server/.env (never commit this file):
-env
-PORT=5000
-NODE_ENV=development
-FRONTEND_URL=http://localhost:5173
-MONGO_URI=your_mongodb_connection_string_here
-GROQ_API_KEY=your_groq_api_key_here
-GROQ_MODEL=openai/gpt-oss-20b
 
 Local Setup:
 
