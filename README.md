@@ -47,8 +47,6 @@ npm install --prefix client
 Start both servers:
 #bash
 node dev.js
-(On Windows, you can also run .\start.cmd.)
-Open http://localhost:5173/ in your browser.
 
 View visitor contact messages stored in MongoDB:
 #bash
