@@ -1,7 +1,7 @@
 export const fallbackPortfolio = {
   owner: {
     name: 'Nagesha H',
-    role: 'Software Developer | MERN Stack | Python',
+    role: 'Software Developer | MERN Stack | Python | Product Management',
     tagline: 'Building full-stack MERN applications with REST APIs, JWT authentication, and AI integration.',
     location: 'Bangalore, Karnataka, India',
     email: 'nageshnagesh43790@gmail.com',

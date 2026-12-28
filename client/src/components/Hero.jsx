@@ -1,5 +1,12 @@
 import { ArrowRight, Github, MapPin } from 'lucide-react';
 
+const HERO_ROLES = [
+  'Software Developer',
+  'MERN Stack',
+  'Python',
+  'Product Management',
+];
+
 export default function Hero({ portfolio }) {
   const { owner, stats } = portfolio;
   const visibleStats = (stats || [])
@@ -22,13 +29,29 @@ export default function Hero({ portfolio }) {
               </span>
             </div>
 
-            <h1 className="text-4xl font-bold tracking-tight text-[#111827] sm:text-5xl lg:leading-[1.12]">
-              Nagesha H — Software Developer
-              <br />
-              <span className="text-[#4F46E5]">MERN Stack &amp; Python.</span>
+            <h1 className="text-4xl font-bold tracking-tight text-[#111827] sm:text-5xl lg:text-6xl">
+              Nagesha H
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg">
+            <div className="neon-role-card mt-5 max-w-xl">
+              <div className="neon-role-card-inner px-5 py-6 text-center sm:px-7 sm:py-7">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4F46E5]">
+                  Target Roles &amp; Focus
+                </p>
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                  {HERO_ROLES.map((role) => (
+                    <span
+                      key={role}
+                      className="rounded-full border border-indigo-100 bg-indigo-50/70 px-3.5 py-1.5 text-sm font-semibold text-[#111827] sm:text-[15px]"
+                    >
+                      {role}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg">
               Final-year Computer Science &amp; Engineering student (CGPA 8.55/10) building
               full-stack MERN applications with REST APIs, JWT authentication, and AI chat
               integration.

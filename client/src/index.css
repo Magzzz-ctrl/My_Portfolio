@@ -44,3 +44,58 @@
   border: 1px solid #e5e7eb;
   color: #374151;
 }
+
+@keyframes neon-border-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.neon-role-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  padding: 2.5px;
+  background-color: #e5e7eb;
+  box-shadow:
+    0 14px 34px -12px rgba(79, 70, 229, 0.28),
+    0 0 24px -8px rgba(6, 182, 212, 0.28),
+    0 0 20px -10px rgba(236, 72, 153, 0.22);
+}
+
+.neon-role-card::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  background: conic-gradient(
+    from 0deg,
+    #06b6d4 0deg,
+    #4f46e5 90deg,
+    #a855f7 170deg,
+    #ec4899 240deg,
+    #22d3ee 310deg,
+    #06b6d4 360deg
+  );
+  animation: neon-border-spin 4.5s linear infinite;
+  will-change: transform;
+}
+
+.neon-role-card-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1rem - 2.5px);
+  background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-role-card::before {
+    animation: none;
+  }
+}

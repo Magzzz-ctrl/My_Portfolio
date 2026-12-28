@@ -7,7 +7,7 @@
 ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose_8-47A248?style=flat-square&logo=mongodb&logoColor=white)
 ![Deployed on Vercel](https://img.shields.io/badge/Deployed-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
-A full-stack MERN developer portfolio built with security hardening, dynamic MongoDB content delivery, a protected contact pipeline, and **Smiley AI** — a strictly read-only, Groq-powered assistant that answers visitor questions solely from public portfolio data.
+A full-stack MERN portfolio (**Software Developer | MERN Stack | Python | Product Management**) built with security hardening, dynamic MongoDB content delivery, a protected contact pipeline, and **Smiley AI** — a strictly read-only, Groq-powered assistant that answers visitor questions solely from public portfolio data.
 
 **Live Site:** [nagesha-h-portfolio.vercel.app](https://nagesha-h-portfolio.vercel.app) &nbsp;|&nbsp; **LinkedIn:** [linkedin.com/in/nagesh-h](https://www.linkedin.com/in/nagesh-h) &nbsp;|&nbsp; **GitHub:** [github.com/Magzzz-ctrl](https://github.com/Magzzz-ctrl)
 
@@ -30,7 +30,8 @@ A full-stack MERN developer portfolio built with security hardening, dynamic Mon
 
 ## Overview
 
-- **Responsive Portfolio Interface:** Editorial layout covering Hero, About, Technical Skills, Filterable Projects, equal-sized Education & Certifications cards, Contact form, and a printable Resume preview modal.
+- **Responsive Portfolio Interface:** Editorial layout featuring a Hero with an animated neon-border **Target Roles & Focus** card (`Software Developer`, `MERN Stack`, `Python`, `Product Management`), About, 6 balanced Technical Skills categories (including Vercel and Render), Filterable Projects, aligned 3-column Education & Certifications grids (6 verified certificates across Google Cloud, Simplilearn, Infosys Springboard, Udemy, and IBM SkillsBuild), Contact form, and an interactive printable Resume modal.
+- **Live Resume Preview:** Displays current CGPA (`8.55 / 10`), projects, skills, education timeline, verified certifications, strengths, interests, languages, and direct Email/LinkedIn/GitHub links synced from portfolio data.
 - **Resilient Content Delivery:** Portfolio content is served from MongoDB via `GET /api/portfolio`, with automatic fallback to static seed data when the database connection is unavailable.
 - **Read-Only AI Assistant (Smiley):** Answers recruiter and visitor inquiries strictly within portfolio scope using the Groq SDK with automatic model fallback and prompt-injection defenses.
 - **Hardened Contact Pipeline:** Server-side input validation, write-only MongoDB persistence (no public read route), rate limiting, and a hidden honeypot trap for automated spam.
@@ -40,7 +41,7 @@ A full-stack MERN developer portfolio built with security hardening, dynamic Mon
 
 | Project | Stack Summary | Live Link |
 | --- | --- | --- |
-| **My_Prints (MERN + AI SaaS)** | React (Vite), Tailwind CSS, Zustand, Node.js, Express.js, MongoDB Atlas, Cloudinary, Groq AI, Web Speech API, Zod, Vercel, Render | [my-prints-brown.vercel.app](https://my-prints-brown.vercel.app) |
+| **My_Prints: Custom T-Shirt Printing Web Application (MERN + AI)** | React (Vite), Tailwind CSS, Zustand, Node.js, Express.js, MongoDB Atlas, Cloudinary, Groq AI, Web Speech API, Zod, Vercel, Render | [my-prints-brown.vercel.app](https://my-prints-brown.vercel.app) |
 | **I Am Astronaut — Space Mission 2026** | HTML5 Canvas, JavaScript (ES6+), Modular OOP, Tailwind CSS, CSS3, Netlify | [space-mission2026.netlify.app](https://space-mission2026.netlify.app) |
 
 ---
