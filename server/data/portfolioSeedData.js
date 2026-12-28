@@ -2,8 +2,8 @@ const portfolioSeedData = {
   slug: 'nagesha-h',
   owner: {
     name: 'Nagesha H',
-    role: 'Full-Stack MERN & Python Developer',
-    tagline: 'Crafting scalable REST APIs, interactive web engines, and clean full-stack software.',
+    role: 'Software Developer | MERN Stack | Python',
+    tagline: 'Building full-stack MERN applications with REST APIs, JWT authentication, and AI integration.',
     location: 'Bangalore, Karnataka, India',
     email: 'nageshnagesh43790@gmail.com',
     linkedin: 'https://www.linkedin.com/in/nagesh-h',
@@ -12,27 +12,29 @@ const portfolioSeedData = {
     targetRole: 'Software Developer (MERN Stack & Python)',
   },
   summary:
-    'Computer Science and Engineering undergraduate (CGPA: 8.62/10) with strong hands-on experience in Full-Stack Web Development (MERN Stack), Python, Object-Oriented Programming, and Relational Databases (MySQL). Skilled in building RESTful APIs, implementing JWT authentication, and deploying responsive web applications with clean, high-performance architecture.',
+    'Final-year Computer Science and Engineering student (CGPA 8.55/10) seeking a Software Developer role. Built and deployed a full-stack MERN e-commerce application with REST APIs, JWT authentication and AI chat integration. Interested in AI/ML and currently learning it. Working knowledge of Python, JavaScript, Object-Oriented Programming, MySQL and MongoDB.',
   stats: [
-    { label: 'B.E. CSE CGPA', value: '8.62 / 10', detail: 'M S Engineering College (VTU)' },
+    { label: 'B.E. CSE CGPA', value: '8.55 / 10', detail: 'M S Engineering College (VTU)' },
     { label: 'Core Stack', value: 'MERN + Python', detail: 'MongoDB, Express, React, Node.js' },
-    { label: 'Certifications', value: '3 Verified', detail: 'MERN, Python & Data Science' },
+    {
+      label: 'Certifications',
+      value: '6 Verified',
+      detail: 'Google Cloud, Infosys, IBM, Udemy & More',
+    },
   ],
   skills: [
     {
-      category: 'Programming & Core CS',
+      category: 'Programming Languages',
       icon: 'terminal',
-      items: [
-        'Python',
-        'JavaScript (ES6+)',
-        'HTML5',
-        'CSS3',
-        'Object-Oriented Programming (OOP)',
-        'Data Structures & Algorithms (DSA)',
-      ],
+      items: ['Python', 'JavaScript (ES6+)', 'HTML5', 'CSS3'],
     },
     {
-      category: 'Web & Backend Development',
+      category: 'Core Computer Science',
+      icon: 'cpu',
+      items: ['Data Structures and Algorithms (DSA)', 'Object-Oriented Programming (OOP)'],
+    },
+    {
+      category: 'Web Development',
       icon: 'layers',
       items: [
         'React.js',
@@ -47,10 +49,10 @@ const portfolioSeedData = {
     {
       category: 'Databases',
       icon: 'database',
-      items: ['MongoDB', 'MySQL (Joins, Normalization, CRUD)'],
+      items: ['MySQL (Joins, Normalization, CRUD)', 'MongoDB'],
     },
     {
-      category: 'Data Science & Analytics',
+      category: 'Data Analysis',
       icon: 'bar-chart',
       items: [
         'NumPy',
@@ -61,9 +63,9 @@ const portfolioSeedData = {
       ],
     },
     {
-      category: 'Tools & Platforms',
+      category: 'Tools and Platforms',
       icon: 'wrench',
-      items: ['Git', 'GitHub', 'VS Code', 'Netlify', 'Jupyter Notebook'],
+      items: ['Git', 'GitHub', 'VS Code', 'Netlify', 'Vercel', 'Render', 'Jupyter Notebook'],
     },
   ],
   projects: [
@@ -85,15 +87,17 @@ const portfolioSeedData = {
       year: '2026',
     },
     {
-      title: 'My_Prints (MERN + AI SaaS)',
+      title: 'My_Prints: Custom T-Shirt Printing Web Application (MERN + AI)',
       subtitle: 'Custom T-Shirt Printing SaaS with AI Chat & Voice Assistant',
       category: 'Full Stack & AI',
       description:
-        'Engineered and deployed a production MERN custom T-shirt printing SaaS combining an interactive Canvas design studio, order lifecycle tracking, checkout, an Admin Console, and multilingual AI assistance.',
+        'Built and deployed a custom T-shirt printing SaaS featuring a front and back HTML5 Canvas design studio, pre-print mockup approval, 8-step order tracking, Razorpay and COD checkout, an admin dashboard, and a 6-language Groq AI assistant.',
       highlights: [
-        'Built an interactive Front/Back HTML5 Canvas studio with Cloudinary uploads, pre-print mockup approval, 8-step order tracking, Razorpay/COD checkout, and an isolated Admin Console.',
-        'Integrated a 6-language Groq AI chat and voice assistant (MV_Assistant) using the Web Speech API.',
-        'Hardened the REST API with JWT HttpOnly cookies, RBAC, Zod validation, Helmet, and rate limiting.',
+        'Built and deployed a custom T-shirt printing SaaS with a front and back HTML5 Canvas design studio and Cloudinary uploads.',
+        'Added pre-print mockup approval, 8-step order tracking, Razorpay and cash-on-delivery checkout, and separate user and admin consoles.',
+        'Integrated a 6-language AI chat and voice assistant (MV_Assistant) using Groq AI and speech input that runs voice commands such as page navigation and user login.',
+        'Built an admin dashboard for order approval, order tracking, profit monitoring and stock management.',
+        'Secured the REST API with JWT HttpOnly cookies, role-based access control (RBAC), Zod validation, Helmet and rate limiting.',
       ],
       techStack: [
         'React (Vite)',
@@ -122,7 +126,7 @@ const portfolioSeedData = {
       universityOrBoard: 'Visvesvaraya Technological University (VTU)',
       location: 'Bangalore, Karnataka',
       period: 'Expected Graduation: March 2027',
-      score: 'CGPA: 8.62 / 10',
+      score: 'CGPA: 8.55 / 10',
     },
     {
       degree: 'Pre-University Course (Class XII – Science)',
@@ -143,22 +147,40 @@ const portfolioSeedData = {
   ],
   certifications: [
     {
+      title: 'Google Cloud Career Launchpad — Computing Foundations',
+      issuer: 'Google Cloud',
+      year: '2026',
+      focus: 'Issued Apr 22, 2026 · Certificate ID: HbM46hpY · Never expires',
+    },
+    {
       title: 'MERN Stack Development',
       issuer: 'Simplilearn',
       year: '2026',
       focus: 'Full-stack MongoDB, Express.js, React.js, Node.js, REST APIs & JWT Auth',
     },
     {
-      title: 'Python Programming',
-      issuer: 'SAP Training Program',
-      year: '2026',
-      focus: 'Python fundamentals, OOP design, data structures & problem solving',
+      title: 'Artificial Intelligence Foundation Certification',
+      issuer: 'Infosys Springboard',
+      year: '2025',
+      focus: 'Issued Dec 2, 2025 · Verified via Infosys Springboard',
     },
     {
-      title: 'Data Science',
-      issuer: 'Unlox Academy',
-      year: '2026',
-      focus: 'NumPy, Pandas, Matplotlib, Data Cleaning & Exploratory Data Analysis',
+      title: 'Python Foundation Certification',
+      issuer: 'Infosys Springboard',
+      year: '2025',
+      focus: 'Issued Dec 2, 2025 · Verified via Infosys Springboard',
+    },
+    {
+      title: 'Requirements Engineering: Software Engineering',
+      issuer: 'Udemy',
+      year: '2025',
+      focus: 'Completed Dec 2, 2025 · Instructor: Maged Koshty',
+    },
+    {
+      title: 'Computer Networking Basics: How Computers Communicate',
+      issuer: 'IBM SkillsBuild',
+      year: '2025',
+      focus: 'Completed Oct 23, 2025 · Course MDL-236',
     },
   ],
   additionalInfo: {

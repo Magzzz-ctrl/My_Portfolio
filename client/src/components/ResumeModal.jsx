@@ -39,14 +39,39 @@ export default function ResumeModal({ isOpen, onClose, portfolio }) {
               <MapPin className="h-3.5 w-3.5 text-[#4F46E5]" />
               {owner.location}
             </span>
-            <span className="inline-flex items-center gap-1">
-              <Phone className="h-3.5 w-3.5 text-[#4F46E5]" />
-              {owner.phone}
-            </span>
-            <span className="inline-flex items-center gap-1">
+            {owner.phone && (
+              <span className="inline-flex items-center gap-1">
+                <Phone className="h-3.5 w-3.5 text-[#4F46E5]" />
+                {owner.phone}
+              </span>
+            )}
+            <a
+              href={`mailto:${owner.email}`}
+              className="inline-flex items-center gap-1 hover:text-[#4F46E5]"
+            >
               <Mail className="h-3.5 w-3.5 text-[#4F46E5]" />
               {owner.email}
-            </span>
+            </a>
+            {owner.linkedin && (
+              <a
+                href={owner.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[#4F46E5]"
+              >
+                LinkedIn <ExternalLink className="h-3 w-3" />
+              </a>
+            )}
+            {owner.github && (
+              <a
+                href={owner.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[#4F46E5]"
+              >
+                GitHub <ExternalLink className="h-3 w-3" />
+              </a>
+            )}
           </div>
 
           <div>
@@ -114,6 +139,7 @@ export default function ResumeModal({ isOpen, onClose, portfolio }) {
                     <p className="text-gray-500">
                       {e.institution} · {e.score}
                     </p>
+                    {e.period && <p className="text-gray-400">{e.period}</p>}
                   </div>
                 ))}
               </div>
@@ -125,12 +151,24 @@ export default function ResumeModal({ isOpen, onClose, portfolio }) {
               </h3>
               <ul className="space-y-1 text-xs">
                 {certifications.map((c) => (
-                  <li key={c.title}>
+                  <li key={`${c.issuer}-${c.title}`}>
                     <strong className="text-[#111827]">{c.title}</strong> — {c.issuer} ({c.year})
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-xs text-gray-600">
+              {additionalInfo.coreStrengths?.length > 0 && (
+                <p className="mt-3 text-xs text-gray-600">
+                  <strong className="text-[#111827]">Strengths:</strong>{' '}
+                  {additionalInfo.coreStrengths.join(', ')}
+                </p>
+              )}
+              {additionalInfo.areasOfInterest?.length > 0 && (
+                <p className="mt-1 text-xs text-gray-600">
+                  <strong className="text-[#111827]">Interests:</strong>{' '}
+                  {additionalInfo.areasOfInterest.join(', ')}
+                </p>
+              )}
+              <p className="mt-1 text-xs text-gray-600">
                 <strong className="text-[#111827]">Languages:</strong>{' '}
                 {additionalInfo.languages.join(', ')}
               </p>

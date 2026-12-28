@@ -23,14 +23,15 @@ export default function Hero({ portfolio }) {
             </div>
 
             <h1 className="text-4xl font-bold tracking-tight text-[#111827] sm:text-5xl lg:leading-[1.12]">
-              Nagesha H — Full-Stack MERN
+              Nagesha H — Software Developer
               <br />
-              <span className="text-[#4F46E5]">&amp; Python Software Developer.</span>
+              <span className="text-[#4F46E5]">MERN Stack &amp; Python.</span>
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg">
-              Computer Science &amp; Engineering undergraduate (CGPA 8.62/10) building clean
-              RESTful APIs, JWT-authenticated web apps, and high-FPS interactive Canvas experiences.
+              Final-year Computer Science &amp; Engineering student (CGPA 8.55/10) building
+              full-stack MERN applications with REST APIs, JWT authentication, and AI chat
+              integration.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
