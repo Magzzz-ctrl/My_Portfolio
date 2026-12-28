@@ -34,7 +34,7 @@ A full-stack MERN portfolio (**Software Developer | MERN Stack | Python | Produc
 - **Live Resume Preview:** Displays current CGPA (`8.55 / 10`), projects, skills, education timeline, verified certifications, strengths, interests, languages, and direct Email/LinkedIn/GitHub links synced from portfolio data.
 - **Resilient Content Delivery:** Portfolio content is served from MongoDB via `GET /api/portfolio`, with automatic fallback to static seed data when the database connection is unavailable.
 - **Read-Only AI Assistant (Smiley):** Answers recruiter and visitor inquiries strictly within portfolio scope using the Groq SDK with automatic model fallback and prompt-injection defenses.
-- **Hardened Contact Pipeline:** Server-side input validation, write-only MongoDB persistence (no public read route), rate limiting, and a hidden honeypot trap for automated spam.
+- **Hardened Contact Pipeline & Private Admin Portal:** Server-side input validation, write-only public persistence (`POST /api/contact`), hidden honeypot spam trap, and a password-protected `/admin` inbox (`HttpOnly`, `SameSite=Strict` signed session cookie) to read, search, filter, update status (`New` / `Read` / `Replied`), and delete inquiries right in the browser.
 - **Single-Repo Serverless Deployment:** Configured for Vercel with static asset hosting (`client/dist`) and a serverless Express entry point (`api/index.js`).
 
 ### Showcased Projects
@@ -83,6 +83,7 @@ My_Portfolio/
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── AboutSection.jsx
+│   │   │   ├── AdminPortal.jsx      # Private /admin messages portal
 │   │   │   ├── ContactSection.jsx
 │   │   │   ├── EducationCertsSection.jsx
 │   │   │   ├── Hero.jsx
@@ -112,6 +113,7 @@ My_Portfolio/
 │   │   ├── ContactMessage.js
 │   │   └── Portfolio.js
 │   ├── routes/
+│   │   ├── admin.js                 # Protected /api/admin/* inbox endpoints
 │   │   ├── agent.js
 │   │   ├── contact.js
 │   │   └── portfolio.js
@@ -162,6 +164,12 @@ My_Portfolio/
 | `GET` | `/api/portfolio` | 100 / 15 min | Returns public portfolio data (`source: "mongodb"` or `"fallback"`). |
 | `POST` | `/api/contact` | 5 / 15 min | Validates and persists a contact message to MongoDB (`201 Created`). |
 | `POST` | `/api/agent/chat` | 10 / 15 min | Accepts `{ message, history? }` (message truncated to 500 chars) and returns `{ agent, reply }`. |
+| `GET` | `/api/admin/session` | 60 / 15 min | Returns `{ configured, authenticated }` for the private `/admin` portal. |
+| `POST` | `/api/admin/login` | 8 / 15 min | Authenticates with `ADMIN_PASSWORD` and sets an `HttpOnly`, `SameSite=Strict` signed cookie. |
+| `POST` | `/api/admin/logout` | 60 / 15 min | Clears the admin session cookie. |
+| `GET` | `/api/admin/messages` | 60 / 15 min | *(Protected)* Lists, searches, and summarizes contact inquiries (`status` / `q` filters). |
+| `PATCH` | `/api/admin/messages/:id` | 60 / 15 min | *(Protected)* Updates inquiry status (`new`, `read`, or `replied`). |
+| `DELETE` | `/api/admin/messages/:id` | 60 / 15 min | *(Protected)* Deletes a contact inquiry. |
 
 ---
 
@@ -204,6 +212,8 @@ GROQ_MODEL=openai/gpt-oss-20b
 | `MONGO_URI` | For DB features | MongoDB connection string (`MONGODB_URI` is also accepted) |
 | `GROQ_API_KEY` | For Smiley AI | Groq API key used solely on the server |
 | `GROQ_MODEL` | No | Preferred Groq model identifier (default: `openai/gpt-oss-20b`) |
+| `ADMIN_PASSWORD` | For `/admin` portal | Private password required to access the `/admin` contact messages portal |
+| `ADMIN_SESSION_SECRET` | No | Optional 32+ char secret for signing admin session cookies |
 
 ### 3. Seed MongoDB
 

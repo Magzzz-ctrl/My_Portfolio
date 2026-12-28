@@ -8,14 +8,20 @@ import EducationCertsSection from './components/EducationCertsSection';
 import ContactSection from './components/ContactSection';
 import SmileyChat from './components/SmileyChat';
 import ResumeModal from './components/ResumeModal';
+import AdminPortal from './components/AdminPortal';
 import { fallbackPortfolio } from './data/fallbackPortfolio';
 
 export default function App() {
+  const isAdminRoute =
+    typeof window !== 'undefined' &&
+    /^\/admin\/?$/i.test(window.location.pathname);
+
   const [portfolio, setPortfolio] = useState(fallbackPortfolio);
   const [smileyOpen, setSmileyOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
 
   useEffect(() => {
+    if (isAdminRoute) return;
     let active = true;
     async function loadPortfolio() {
       try {
@@ -33,7 +39,11 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [isAdminRoute]);
+
+  if (isAdminRoute) {
+    return <AdminPortal ownerName={portfolio.owner.name} />;
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-[#111827]">

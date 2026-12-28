@@ -56,9 +56,9 @@ function buildCorsMiddleware() {
         }
         return originCallback(new Error('CORS policy: Origin not allowed'));
       },
-      methods: ['GET', 'POST', 'OPTIONS'],
+      methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
       allowedHeaders: ['Content-Type'],
-      credentials: false,
+      credentials: true,
       maxAge: 600,
     });
   });
@@ -119,6 +119,28 @@ const contactRateLimiter = rateLimit({
   },
 });
 
+// Strict admin login rate limit: max 8 attempts per 15 minutes per IP
+const adminLoginRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 8,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    error: 'Too many login attempts. Please wait 15 minutes and try again.',
+  },
+});
+
+// Admin API rate limit: max 60 requests per 15 minutes per IP
+const adminApiRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    error: 'Too many admin requests. Please try again in a few minutes.',
+  },
+});
+
 module.exports = {
   helmetMiddleware,
   buildCorsMiddleware,
@@ -126,4 +148,6 @@ module.exports = {
   apiRateLimiter,
   agentRateLimiter,
   contactRateLimiter,
+  adminLoginRateLimiter,
+  adminApiRateLimiter,
 };
