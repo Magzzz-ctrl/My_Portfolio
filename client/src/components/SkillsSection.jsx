@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { BarChart3, Cpu, Database, Layers, Terminal, Wrench } from 'lucide-react';
+import { BarChart3, Cpu, Database, Layers, Sparkles, Terminal, Wrench } from 'lucide-react';
 
 const iconMap = {
   terminal: Terminal,
   cpu: Cpu,
   layers: Layers,
+  sparkles: Sparkles,
   database: Database,
   'bar-chart': BarChart3,
   wrench: Wrench,

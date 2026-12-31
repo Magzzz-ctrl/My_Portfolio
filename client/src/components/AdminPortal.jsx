@@ -59,6 +59,7 @@ export default function AdminPortal({ ownerName = 'Nagesha H' }) {
     readCount: 0,
     repliedCount: 0,
     last7Days: 0,
+    totalVisits: 0,
   });
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchInput, setSearchInput] = useState('');
@@ -336,6 +337,7 @@ export default function AdminPortal({ ownerName = 'Nagesha H' }) {
   }
 
   const statCards = [
+    { label: 'Total Visitors', value: stats.totalVisits ?? 0, icon: Eye, accent: 'text-[#4F46E5]' },
     { label: 'Total Messages', value: stats.total, icon: Inbox, accent: 'text-[#111827]' },
     { label: 'New / Unread', value: stats.newCount, icon: Mail, accent: 'text-[#4F46E5]' },
     { label: 'Replied', value: stats.repliedCount, icon: CheckCheck, accent: 'text-emerald-600' },
@@ -396,7 +398,7 @@ export default function AdminPortal({ ownerName = 'Nagesha H' }) {
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
         {/* Stat Cards */}
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
           {statCards.map((card) => {
             const Icon = card.icon;
             return (

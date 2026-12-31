@@ -4,8 +4,8 @@ import { Send, Sparkles, Minus, RotateCcw } from 'lucide-react';
 const MAX_QUERY_CHARS = 500;
 
 const SUGGESTED_PROMPTS = [
-  "Summarize Nagesha's MERN & Python skills",
-  'Explain the I Am Astronaut project impact',
+  'Tell me about the My_Prints project',
+  "Summarize Nagesha's Full Stack, Data Science & AI/ML skills",
   'Share education, CGPA, and contact info',
 ];
 

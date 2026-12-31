@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Eye } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
@@ -17,6 +18,7 @@ export default function App() {
     /^\/admin\/?$/i.test(window.location.pathname);
 
   const [portfolio, setPortfolio] = useState(fallbackPortfolio);
+  const [totalVisits, setTotalVisits] = useState(null);
   const [smileyOpen, setSmileyOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
 
@@ -36,6 +38,38 @@ export default function App() {
       }
     }
     loadPortfolio();
+
+    async function trackVisit() {
+      const storageKey = 'portfolio_visit_recorded';
+      let alreadyCounted = false;
+      try {
+        alreadyCounted = window.sessionStorage.getItem(storageKey) === '1';
+      } catch {
+        alreadyCounted = false;
+      }
+
+      try {
+        const res = alreadyCounted
+          ? await fetch('/api/analytics/visits')
+          : await fetch('/api/analytics/visit', { method: 'POST' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (active && typeof data?.totalVisits === 'number') {
+          setTotalVisits(data.totalVisits);
+        }
+        if (!alreadyCounted) {
+          try {
+            window.sessionStorage.setItem(storageKey, '1');
+          } catch {
+            // Ignore storage errors in restricted browsing modes
+          }
+        }
+      } catch {
+        // Ignore visitor count errors silently
+      }
+    }
+    trackVisit();
+
     return () => {
       active = false;
     };
@@ -61,6 +95,8 @@ export default function App() {
         <EducationCertsSection
           education={portfolio.education}
           certifications={portfolio.certifications}
+          achievements={portfolio.achievements}
+          ownerName={portfolio.owner.name}
         />
         <ContactSection owner={portfolio.owner} />
       </main>
@@ -71,9 +107,15 @@ export default function App() {
             &copy; {new Date().getFullYear()} {portfolio.owner.name}. Built with MERN Stack &amp;
             Smiley AI.
           </p>
-          <p className="font-mono text-[11px] text-gray-400">
-            Bangalore, India
-          </p>
+          <div className="flex items-center gap-3 font-mono text-[11px] text-gray-400">
+            {typeof totalVisits === 'number' && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-[#FAFAFA] px-2.5 py-1 text-gray-600">
+                <Eye className="h-3 w-3 text-[#4F46E5]" />
+                <span>{totalVisits.toLocaleString()} visits</span>
+              </span>
+            )}
+            <span>Bangalore, India</span>
+          </div>
         </div>
       </footer>
 

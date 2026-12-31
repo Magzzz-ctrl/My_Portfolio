@@ -3,7 +3,16 @@ import { Printer, X, Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
 export default function ResumeModal({ isOpen, onClose, portfolio }) {
   if (!isOpen) return null;
 
-  const { owner, summary, skills, projects, education, certifications, additionalInfo } = portfolio;
+  const {
+    owner,
+    summary,
+    skills,
+    projects,
+    achievements = [],
+    education,
+    certifications,
+    additionalInfo,
+  } = portfolio;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/40 p-4 backdrop-blur-xs">
@@ -126,6 +135,21 @@ export default function ResumeModal({ isOpen, onClose, portfolio }) {
               ))}
             </div>
           </div>
+
+          {Array.isArray(achievements) && achievements.length > 0 && (
+            <div>
+              <h3 className="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#4F46E5]">
+                Achievements
+              </h3>
+              <ul className="space-y-1.5 text-xs text-gray-700">
+                {achievements.map((a) => (
+                  <li key={a.title}>
+                    <strong className="text-[#111827]">{a.title}:</strong> {a.detail}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>

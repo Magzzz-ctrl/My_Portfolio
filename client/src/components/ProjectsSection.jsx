@@ -4,9 +4,15 @@ import { ArrowUpRight, Github, CheckCircle2 } from 'lucide-react';
 export default function ProjectsSection({ projects }) {
   const [filter, setFilter] = useState('All');
 
-  const categories = ['All', ...new Set(projects.map((p) => p.category).filter(Boolean))];
+  const orderedProjects = [...projects].sort((a, b) => {
+    const aPrimary = /my_prints/i.test(a.title || '') ? 0 : 1;
+    const bPrimary = /my_prints/i.test(b.title || '') ? 0 : 1;
+    return aPrimary - bPrimary;
+  });
+
+  const categories = ['All', ...new Set(orderedProjects.map((p) => p.category).filter(Boolean))];
   const filteredProjects =
-    filter === 'All' ? projects : projects.filter((p) => p.category === filter);
+    filter === 'All' ? orderedProjects : orderedProjects.filter((p) => p.category === filter);
 
   return (
     <section id="projects" className="border-t border-[#E5E7EB] py-18">

@@ -1,10 +1,10 @@
 import { ArrowRight, Github, MapPin } from 'lucide-react';
 
 const HERO_ROLES = [
-  'Software Developer',
-  'MERN Stack',
-  'Python',
-  'Product Management',
+  'Full Stack Developer',
+  'Data Science',
+  'AI/ML',
+  'AI Application Developer',
 ];
 
 export default function Hero({ portfolio }) {
@@ -53,8 +53,8 @@ export default function Hero({ portfolio }) {
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg">
               Final-year Computer Science &amp; Engineering student (CGPA 8.55/10) building
-              full-stack MERN applications with REST APIs, JWT authentication, and AI chat
-              integration.
+              full-stack MERN applications with REST APIs, JWT authentication, and an AI chat and
+              voice assistant — actively developing skills in Data Science and AI/ML.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -94,7 +94,7 @@ export default function Hero({ portfolio }) {
                   <p className="text-xs text-gray-500">B.E. CSE · VTU · Class of 2027</p>
                 </div>
                 <span className="rounded-md bg-indigo-50 px-2.5 py-1 font-mono text-[11px] font-medium text-[#4F46E5]">
-                  MERN + Python
+                  Full Stack + AI
                 </span>
               </div>
             </div>

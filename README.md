@@ -7,7 +7,7 @@
 ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose_8-47A248?style=flat-square&logo=mongodb&logoColor=white)
 ![Deployed on Vercel](https://img.shields.io/badge/Deployed-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
-A full-stack MERN portfolio (**Software Developer | MERN Stack | Python | Product Management**) built with security hardening, dynamic MongoDB content delivery, a protected contact pipeline, and **Smiley AI** — a strictly read-only, Groq-powered assistant that answers visitor questions solely from public portfolio data.
+A full-stack MERN portfolio (**Full Stack Developer | Data Science | AI/ML | AI Application Developer**) built with security hardening, dynamic MongoDB content delivery, a protected contact pipeline, and **Smiley AI** — a strictly read-only, Groq-powered assistant that answers visitor questions solely from public portfolio data.
 
 **Live Site:** [nagesha-h-portfolio.vercel.app](https://nagesha-h-portfolio.vercel.app) &nbsp;|&nbsp; **LinkedIn:** [linkedin.com/in/nagesh-h](https://www.linkedin.com/in/nagesh-h) &nbsp;|&nbsp; **GitHub:** [github.com/Magzzz-ctrl](https://github.com/Magzzz-ctrl)
 
@@ -30,7 +30,7 @@ A full-stack MERN portfolio (**Software Developer | MERN Stack | Python | Produc
 
 ## Overview
 
-- **Responsive Portfolio Interface:** Editorial layout featuring a Hero with an animated neon-border **Target Roles & Focus** card (`Software Developer`, `MERN Stack`, `Python`, `Product Management`), About, 6 balanced Technical Skills categories (including Vercel and Render), Filterable Projects, aligned 3-column Education & Certifications grids (6 verified certificates across Google Cloud, Simplilearn, Infosys Springboard, Udemy, and IBM SkillsBuild), Contact form, and an interactive printable Resume modal.
+- **Responsive Portfolio Interface:** Editorial layout featuring a Hero with an animated neon-border **Target Roles & Focus** card (`Full Stack Developer`, `Data Science`, `AI/ML`, `AI Application Developer`), About, 7 Technical Skills categories (including AI Integration, Excel, Vercel, and Render), Filterable Projects, **Achievements** (Smart India Hackathon 1st place in college internal round), aligned 3-column Education & Certifications grids (7 verified certificates with interactive preview modal and verification links), Contact form, and an interactive printable Resume modal.
 - **Live Resume Preview:** Displays current CGPA (`8.55 / 10`), projects, skills, education timeline, verified certifications, strengths, interests, languages, and direct Email/LinkedIn/GitHub links synced from portfolio data.
 - **Resilient Content Delivery:** Portfolio content is served from MongoDB via `GET /api/portfolio`, with automatic fallback to static seed data when the database connection is unavailable.
 - **Read-Only AI Assistant (Smiley):** Answers recruiter and visitor inquiries strictly within portfolio scope using the Groq SDK with automatic model fallback and prompt-injection defenses.
@@ -79,11 +79,13 @@ My_Portfolio/
 │   └── index.js                     # Vercel serverless Express handler
 ├── client/
 │   ├── public/
+│   │   ├── certificates/            # Optional local certificate PDFs/images for modal preview
 │   │   └── profile.jpg
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── AboutSection.jsx
 │   │   │   ├── AdminPortal.jsx      # Private /admin messages portal
+│   │   │   ├── CertificateModal.jsx # In-page certificate preview & verification modal
 │   │   │   ├── ContactSection.jsx
 │   │   │   ├── EducationCertsSection.jsx
 │   │   │   ├── Hero.jsx
@@ -111,10 +113,12 @@ My_Portfolio/
 │   │   └── security.js              # Helmet, CORS, sanitization, rate limits
 │   ├── models/
 │   │   ├── ContactMessage.js
-│   │   └── Portfolio.js
+│   │   ├── Portfolio.js
+│   │   └── SiteStats.js
 │   ├── routes/
 │   │   ├── admin.js                 # Protected /api/admin/* inbox endpoints
 │   │   ├── agent.js
+│   │   ├── analytics.js             # Privacy-friendly visitor counter
 │   │   ├── contact.js
 │   │   └── portfolio.js
 │   ├── scripts/
@@ -127,10 +131,11 @@ My_Portfolio/
 │   ├── .env.example
 │   ├── package.json
 │   └── server.js
-├── dev.js                           # Concurrent local dev runner
+├── scripts/
+│   ├── dev.js                       # Concurrent local dev runner
+│   ├── start.cmd                    # Windows launcher for dev.js
+│   └── view-messages.cmd            # Windows launcher for viewMessages.js
 ├── package.json                     # Root convenience scripts
-├── start.cmd                        # Windows launcher for dev.js
-├── view-messages.cmd                # Windows launcher for viewMessages.js
 └── vercel.json                      # Vercel build and routing rules
 ```
 
@@ -162,6 +167,8 @@ My_Portfolio/
 | --- | --- | --- | --- |
 | `GET` | `/api/health` | 100 / 15 min | Returns service, database connectivity, and AI configuration booleans (zero secrets exposed). |
 | `GET` | `/api/portfolio` | 100 / 15 min | Returns public portfolio data (`source: "mongodb"` or `"fallback"`). |
+| `GET` | `/api/analytics/visits` | 100 / 15 min | Returns the privacy-friendly total portfolio visit count (no PII). |
+| `POST` | `/api/analytics/visit` | 10 / 15 min | Atomically increments total portfolio visits (deduplicated per session client-side). |
 | `POST` | `/api/contact` | 5 / 15 min | Validates and persists a contact message to MongoDB (`201 Created`). |
 | `POST` | `/api/agent/chat` | 10 / 15 min | Accepts `{ message, history? }` (message truncated to 500 chars) and returns `{ agent, reply }`. |
 | `GET` | `/api/admin/session` | 60 / 15 min | Returns `{ configured, authenticated }` for the private `/admin` portal. |
@@ -228,8 +235,9 @@ Startup seeding only inserts a record when no portfolio document exists. Re-run 
 Run both the Express API and Vite dev server concurrently:
 
 ```bash
-node dev.js
+npm run dev
 ```
+*(Runs `node scripts/dev.js`.)*
 
 Alternatively, run them in separate terminals:
 
@@ -247,16 +255,16 @@ npm run client
 
 | Command | Purpose |
 | --- | --- |
-| `node dev.js` | Launch backend (watch mode) and Vite dev server together |
+| `npm run dev` | Launch backend (watch mode) and Vite dev server together (`scripts/dev.js`) |
 | `npm run server` | Run Express backend only with auto-reload |
 | `npm run client` | Run Vite frontend dev server only |
 | `npm run build` | Build production frontend bundle to `client/dist` |
 | `npm start` | Start Express backend (serves `client/dist` when `NODE_ENV=production`) |
 | `npm run seed` | Upsert `server/data/portfolioSeedData.js` into MongoDB |
-| `node server/scripts/viewMessages.js` | Print the 50 most recent contact inquiries from MongoDB |
-| `node server/scripts/smokeTest.js` | Verify health, portfolio, validation, payload limits, honeypot, and prompt-injection handling |
+| `npm run messages` | Print the 50 most recent contact inquiries from MongoDB |
+| `npm run test:smoke` | Verify health, portfolio, validation, payload limits, honeypot, and prompt-injection handling |
 
-*On Windows, `start.cmd` and `view-messages.cmd` provide direct shortcuts to `dev.js` and `viewMessages.js`. If PowerShell blocks `npm` scripts, use `npm.cmd`.*
+*On Windows, `scripts/start.cmd` and `scripts/view-messages.cmd` provide direct shortcuts. If PowerShell blocks `npm` scripts, use `npm.cmd`.*
 
 ---
 

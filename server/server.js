@@ -15,6 +15,7 @@ const portfolioRoutes = require('./routes/portfolio');
 const contactRoutes = require('./routes/contact');
 const agentRoutes = require('./routes/agent');
 const adminRoutes = require('./routes/admin');
+const analyticsRoutes = require('./routes/analytics');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
@@ -55,6 +56,7 @@ app.use('/api/portfolio', portfolioRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/agent', agentRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/analytics', analyticsRoutes);
 
 // Serve built React client in standalone production, or redirect root in local dev
 const clientDistPath = path.join(__dirname, '..', 'client', 'dist');

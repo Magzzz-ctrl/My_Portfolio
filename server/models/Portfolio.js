@@ -43,6 +43,18 @@ const certificationSchema = new mongoose.Schema(
     issuer: { type: String, required: true, trim: true },
     year: { type: String, trim: true },
     focus: { type: String, trim: true },
+    issuedDate: { type: String, trim: true },
+    credentialId: { type: String, trim: true },
+    verifyUrl: { type: String, trim: true },
+    fileUrl: { type: String, trim: true },
+  },
+  { _id: false }
+);
+
+const achievementSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true, trim: true },
+    detail: { type: String, trim: true },
   },
   { _id: false }
 );
@@ -73,6 +85,7 @@ const portfolioSchema = new mongoose.Schema(
     skills: [skillCategorySchema],
     projects: [projectSchema],
     education: [educationSchema],
+    achievements: [achievementSchema],
     certifications: [certificationSchema],
     additionalInfo: {
       coreStrengths: [{ type: String, trim: true }],

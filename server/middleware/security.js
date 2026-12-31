@@ -141,6 +141,17 @@ const adminApiRateLimiter = rateLimit({
   },
 });
 
+// Visitor counter increment limit: max 10 increments per 15 minutes per IP
+const visitRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    error: 'Too many visit updates from this IP.',
+  },
+});
+
 module.exports = {
   helmetMiddleware,
   buildCorsMiddleware,
@@ -150,4 +161,5 @@ module.exports = {
   contactRateLimiter,
   adminLoginRateLimiter,
   adminApiRateLimiter,
+  visitRateLimiter,
 };

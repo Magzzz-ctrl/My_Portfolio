@@ -2,6 +2,7 @@ const crypto = require('crypto');
 const express = require('express');
 const mongoose = require('mongoose');
 const ContactMessage = require('../models/ContactMessage');
+const SiteStats = require('../models/SiteStats');
 const { getDBStatus } = require('../config/db');
 const { adminLoginRateLimiter, adminApiRateLimiter } = require('../middleware/security');
 
@@ -217,7 +218,7 @@ router.get('/messages', adminApiRateLimiter, requireAdminAuth, async (req, res) 
 
     const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
 
-    const [messages, allDocs] = await Promise.all([
+    const [messages, allDocs, siteStats] = await Promise.all([
       ContactMessage.find(filter)
         .sort({ createdAt: -1 })
         .limit(200)
@@ -226,6 +227,7 @@ router.get('/messages', adminApiRateLimiter, requireAdminAuth, async (req, res) 
       ContactMessage.find({})
         .select('status createdAt')
         .lean(),
+      SiteStats.findOne({ key: 'portfolio' }).select('totalVisits -_id').lean(),
     ]);
 
     let newCount = 0;
@@ -261,6 +263,7 @@ router.get('/messages', adminApiRateLimiter, requireAdminAuth, async (req, res) 
         readCount,
         repliedCount,
         last7Days,
+        totalVisits: typeof siteStats?.totalVisits === 'number' ? siteStats.totalVisits : 0,
       },
     });
   } catch (err) {

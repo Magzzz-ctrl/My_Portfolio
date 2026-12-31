@@ -1,6 +1,15 @@
-import { Award, GraduationCap, MapPin } from 'lucide-react';
+import { useState } from 'react';
+import { Award, ExternalLink, Eye, GraduationCap, MapPin, Trophy } from 'lucide-react';
+import CertificateModal from './CertificateModal';
 
-export default function EducationCertsSection({ education, certifications }) {
+export default function EducationCertsSection({
+  education,
+  certifications,
+  achievements = [],
+  ownerName,
+}) {
+  const [selectedCert, setSelectedCert] = useState(null);
+
   return (
     <section id="education" className="border-t border-[#E5E7EB] py-18">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -59,7 +68,36 @@ export default function EducationCertsSection({ education, certifications }) {
             </div>
           </div>
 
-          {/* Certifications — 3-Column Equal Grid (2 balanced rows of 3) */}
+          {/* Achievements Highlight */}
+          {Array.isArray(achievements) && achievements.length > 0 && (
+            <div>
+              <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-[#111827]">
+                <Trophy className="h-4 w-4 text-[#4F46E5]" />
+                Achievements
+              </div>
+
+              <div className="grid gap-4">
+                {achievements.map((item) => (
+                  <article
+                    key={item.title}
+                    className="editorial-card flex flex-col gap-2 rounded-2xl border-l-4 border-l-[#4F46E5] p-5 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div>
+                      <h3 className="text-sm font-semibold text-[#111827]">{item.title}</h3>
+                      {item.detail && (
+                        <p className="mt-1 text-xs leading-relaxed text-gray-600">{item.detail}</p>
+                      )}
+                    </div>
+                    <span className="w-fit shrink-0 rounded-full bg-indigo-50 px-3 py-1 font-mono text-[11px] font-semibold text-[#4F46E5]">
+                      1st Place · Internal Round
+                    </span>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Certifications — 3-Column Equal Grid with View Modal & Verification Links */}
           <div>
             <div className="mb-4 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-sm font-semibold text-[#111827]">
@@ -75,7 +113,7 @@ export default function EducationCertsSection({ education, certifications }) {
               {certifications.map((cert) => (
                 <article
                   key={`${cert.issuer}-${cert.title}`}
-                  className="editorial-card flex h-full flex-col rounded-2xl p-5"
+                  className="editorial-card-lift flex h-full flex-col rounded-2xl p-5"
                 >
                   <div className="pb-4">
                     <div className="mb-3 flex items-center justify-between gap-2">
@@ -90,17 +128,46 @@ export default function EducationCertsSection({ education, certifications }) {
                     </h3>
                   </div>
 
-                  {cert.focus && (
-                    <p className="mt-auto border-t border-gray-100 pt-3.5 text-xs leading-relaxed text-gray-500">
-                      {cert.focus}
-                    </p>
-                  )}
+                  <div className="mt-auto space-y-3 border-t border-gray-100 pt-3.5">
+                    {cert.focus && (
+                      <p className="text-xs leading-relaxed text-gray-500">{cert.focus}</p>
+                    )}
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedCert(cert)}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-[#4F46E5] transition hover:bg-[#4F46E5] hover:text-white"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        View Certificate
+                      </button>
+
+                      {cert.verifyUrl && (
+                        <a
+                          href={cert.verifyUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:border-gray-300 hover:text-[#111827]"
+                        >
+                          Verify
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 </article>
               ))}
             </div>
           </div>
         </div>
       </div>
+
+      <CertificateModal
+        certificate={selectedCert}
+        ownerName={ownerName}
+        onClose={() => setSelectedCert(null)}
+      />
     </section>
   );
 }
